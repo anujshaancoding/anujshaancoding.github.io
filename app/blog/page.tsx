@@ -35,7 +35,7 @@ export default function BlogIndexPage() {
   return (
     <main className="relative min-h-screen">
       <Nav />
-      <div className="mx-auto max-w-content px-6 pb-20 pt-32 sm:pt-36">
+      <div className="mx-auto max-w-content px-6 pb-20 pt-14 sm:pt-20">
         <p className="kicker mb-3">
           <span className="text-accent">~</span> — Writing
         </p>

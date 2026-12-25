@@ -1,0 +1,111 @@
+.city-contact {
+  width: min(32rem, calc(100% - 1.75rem));
+  max-height: calc(100dvh - 1.75rem);
+  margin: auto;
+  padding: clamp(1.15rem, 4vw, 2rem);
+  border-radius: 1.4rem;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 1.5rem 5rem #09172540;
+}
+
+.city-contact::backdrop {
+  background: #07172861;
+  backdrop-filter: blur(5px);
+}
+
+.contact-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.contact-heading h2 {
+  font: 700 clamp(1.55rem, 5.5vw, 2.1rem)/1.12 var(--city-heading), sans-serif;
+  letter-spacing: -0.04em;
+}
+
+.contact-close {
+  flex: 0 0 2rem;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  font-size: 1.3rem;
+  line-height: 1;
+}
+
+.city-contact fieldset {
+  display: grid;
+  min-width: 0;
+  gap: 0.85rem;
+}
+
+.city-contact label {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: baseline;
+  gap: 0.25rem 0.4rem;
+  font-size: 0.875rem;
+  font-weight: 650;
+}
+
+.city-contact label span,
+.city-contact p {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.city-contact :is(input, textarea) {
+  grid-column: 1 / -1;
+  width: 100%;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 0.6rem;
+  background: var(--frost);
+  font-size: 1rem;
+  font-weight: 450;
+}
+
+.city-contact :is(input, textarea):focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.city-contact textarea {
+  min-height: 5rem;
+  resize: vertical;
+}
+
+.city-contact .city-primary {
+  justify-self: start;
+  width: fit-content;
+  padding-block: 0.7rem;
+}
+
+.city-contact fieldset:disabled {
+  opacity: 0.7;
+}
+
+.city-contact p {
+  margin: 0.75rem 0 0;
+  font-size: 0.875rem;
+}
+
+.city-contact p a {
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.contact-result {
+  display: grid;
+  gap: 1rem;
+}
+
+body:has(.city-contact[open]) {
+  overflow: hidden;
+}

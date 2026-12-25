@@ -1,0 +1,148 @@
+.opening,
+.city-origin {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .city[data-view="intro"]:is(
+      [data-opening="waiting"],
+      [data-opening="building"],
+      [data-opening="typing"]
+    )
+    .opening {
+    position: absolute;
+    z-index: 10;
+    inset: 0;
+    display: block;
+    cursor: pointer;
+  }
+
+  .city[data-view="intro"]:is(
+      [data-opening="waiting"],
+      [data-opening="building"],
+      [data-opening="typing"]
+    )
+    :is(
+      .city-header nav,
+      .city-cv,
+      .city-footer,
+      .city-actions,
+      .city-copy p,
+      .city-location,
+      .city-markers
+    ),
+  .city[data-view="intro"]:is([data-opening="waiting"], [data-opening="building"]) h1 {
+    visibility: hidden;
+  }
+
+  .city[data-view="intro"]:is([data-opening="waiting"], [data-opening="building"]) .city-origin {
+    position: absolute;
+    display: block;
+    width: 0.34em;
+    height: 0.34em;
+    left: calc(100% + 0.14em);
+    top: calc(50% + 0.055em);
+    border-radius: 20%;
+    background: var(--blue);
+  }
+  .city[data-opening="waiting"][data-view="intro"] :is(.city-stage, .island-shadow) {
+    visibility: hidden;
+    animation: none;
+  }
+
+  .city {
+    --anchor: translate(-50%, -50%);
+    --arrival: var(--build-ms) cubic-bezier(0.42, 0, 0.22, 1) both;
+  }
+  .city[data-opening="building"] .city-origin {
+    animation: release 160ms ease-in both;
+  }
+  .city[data-opening="building"][data-view="intro"] .city-stage {
+    animation: island-arrive var(--arrival);
+  }
+  .city[data-opening="building"] .island-shadow {
+    animation: shadow-arrive var(--arrival);
+  }
+  .city[data-opening="typing"] h1 {
+    white-space: nowrap;
+  }
+  .type-caret {
+    display: inline-block;
+    vertical-align: baseline;
+    height: 0.74em;
+    width: 0.047em;
+    margin-right: -0.047em;
+    translate: 0.034em 0.055em;
+    background: currentColor;
+    border-radius: 0.03em;
+  }
+  .untyped {
+    visibility: hidden;
+  }
+  .city[data-opening="reveal"]
+    :is(
+      .city-header nav,
+      .city-cv,
+      .city-location,
+      .city-copy p,
+      .city-actions,
+      .city-footer,
+      .city-markers
+    ) {
+    animation: city-fade 0.45s ease-out both;
+  }
+  .city[data-opening="reveal"] .city-copy p {
+    animation-delay: 0.04s;
+  }
+  .city[data-opening="reveal"] .city-actions {
+    animation-delay: 0.1s;
+  }
+  .city[data-opening="reveal"] .city-markers {
+    animation-delay: 0.14s;
+  }
+  .city[data-opening="reveal"] .city-footer {
+    animation-delay: 0.2s;
+  }
+}
+@keyframes release {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes island-arrive {
+  from {
+    transform: var(--anchor) scale(var(--from-scale));
+    translate: var(--from-x) var(--from-y);
+  }
+  to {
+    transform: var(--anchor) scale(1);
+    translate: 0 1.25%;
+  }
+}
+@keyframes shadow-arrive {
+  from {
+    translate: calc(-50% + var(--shadow-x)) calc(-30% + var(--shadow-y));
+    scale: var(--from-scale);
+    opacity: 0;
+  }
+  to {
+    translate: -50% -30%;
+    scale: 1.08;
+    opacity: 0.96;
+  }
+}
+@media (max-width: 760px) {
+  .city {
+    --anchor: translate(0, 0);
+  }
+}
+@keyframes city-fade {
+  from {
+    opacity: 0;
+    translate: 0 9px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}

@@ -45,6 +45,7 @@ jobs:
         env:
           # Drives canonical URLs, sitemap, robots.txt and OpenGraph tags.
           NEXT_PUBLIC_SITE_URL: https://anujshaancoding.github.io
+          NEXT_PUBLIC_FORMSPREE_ID: ${{ vars.NEXT_PUBLIC_FORMSPREE_ID }}
 
       - name: Disable Jekyll processing
         run: touch out/.nojekyll

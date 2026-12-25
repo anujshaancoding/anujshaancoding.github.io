@@ -1,3 +1,5 @@
+import { profile } from "@/data/profile";
+
 // Central site config — used for SEO (canonical URLs, OpenGraph, sitemap).
 //
 // On Vercel the production URL is detected automatically. To pin a custom
@@ -9,16 +11,15 @@ function resolveSiteUrl(): string {
   if (explicit) return explicit.replace(/\/+$/, "");
   const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL;
   if (vercel) return `https://${vercel}`;
-  return "http://localhost:3000";
+  return "https://anujshaancoding.github.io";
 }
 
 export const SITE_URL = resolveSiteUrl();
 
 export const siteConfig = {
-  name: "Anuj Kumar",
-  title: "Anuj Kumar — Data Visualization Engineer",
-  description:
-    "Data Visualization Engineer building production-grade Power BI custom visuals with React, D3.js and TypeScript.",
+  name: profile.name,
+  title: `${profile.name} — ${profile.title}`,
+  description: profile.tagline,
 };
 
 /** Build an absolute URL from a site-relative path (for canonical / OG tags). */

@@ -3,6 +3,7 @@
 @tailwind utilities;
 
 :root {
+  --font-mono: ui-monospace, SFMono-Regular, Consolas, monospace;
   --grad: linear-gradient(110deg, #4c8dff 0%, #9a6bff 50%, #3de0c2 100%);
 }
 

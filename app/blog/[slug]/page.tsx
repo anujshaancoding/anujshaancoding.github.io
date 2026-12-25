@@ -76,7 +76,7 @@ export default function PostPage({ params }: { params: Params }) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <article className="mx-auto max-w-3xl px-6 pb-16 pt-32 sm:pt-36">
+      <article className="mx-auto max-w-3xl px-6 pb-16 pt-14 sm:pt-20">
         <Link
           href="/blog"
           className="inline-flex items-center gap-1.5 text-sm text-muted transition-colors hover:text-text"
